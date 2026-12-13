@@ -1,0 +1,426 @@
+PROMPT: Build a luxury, award-level website that SELLS AI PROMPT PACKS
+You are a senior creative developer and art director. Build one complete single-page website for a store that sells professional AI prompt packs. It must look like an award-site entry or a frame from a design-studio film, and it must work as a store: a visitor understands the value in 10 seconds and can buy without hunting for a button.
+Do not ask questions. Decide, list your decisions in a short RESOLVED BRIEF, and build.
+====================================================================
+0. THE FAILURE TO AVOID (read twice)
+====================================================================
+The usual bad result is a dark page with a faint background and rows of identical rounded cards (small heading + two grey lines). That is a SaaS template. It looks unprofessional and nobody buys from it.
+HARD BANS
+No grid, row, or carousel of identical cards anywhere. Never more than 2 same-looking components side by side.
+No section built as "heading + paragraph + cards".
+No section where the background is decoration only. Backgrounds react to the cursor, the scroll, and the content.
+No more than ONE visible button per viewport. Information is revealed by direct manipulation: hover, drag, scrub, hold, click the object itself.
+No static sections. Each section has its own layout, its own scale, and at least 2 interactions.
+No lorem ipsum, placeholder boxes, "coming soon", TODOs, or stock images.
+No neon, rainbow gradients, bounce or elastic easing, particle storms, or heavy bloom.
+No text smaller than 11px, and no body text lines longer than 62 characters.
+BAD vs GOOD
+Bad (template)	Good (this brief)
+4 feature cards in a 2×2 grid	One giant sentence; hovering each highlighted phrase changes the artwork behind it and writes a margin note
+Pricing cards	A typographic ledger: giant rows, price numerals roll, total at the bottom is the checkout
+"Features" list with icons	An exploded 3D prompt where each layer lights up as you scroll
+Testimonials carousel	A wall of 40+ generated artworks with a magnifying lens
+FAQ accordion boxes	Editorial lines that expand in place, annotated in the margin
+Screenshot test: a screenshot of any single section must look like a frame from a film title sequence: huge type, asymmetry, one focal point, real depth, and information set as editorial marginalia.
+====================================================================
+PART A: BRIEF (USER FILLS IN; auto = you decide, choose the boldest option that still looks expensive)
+====================================================================
+Code
+STORE_NAME:     <e.g. "Prompt Foundry", or "made by elesh">
+WHAT_YOU_SELL:  <e.g. "professional prompt packs for image, video, writing and code AI tools">
+LOCKED_COPY:    <exact headline + up to 2 subtitle lines, verbatim, never altered or translated. Or: auto>
+LANGUAGES:      <default first, e.g. "en" or "ru, en">
+PACKS:          <lines: Name | target tool type | prompt count | price | one-line promise | checkout URL
+                 Or: auto (invent 5 sample packs, flagged "Sample content" in the footer)>
+BUNDLE:         <price + checkout URL, or auto, or none>
+PROOF:          <real facts only: sales, years, results, quotes. Or: none>
+PALETTE:        <auto | hex: background, text, up to 3 accents>
+FONT_FILES:     <none (default: system fonts) | paths to local .woff2 files the user will add>
+CONTACT:        <email / socials, or auto placeholder>
+AVOID:          <anything disliked>
+====================================================================
+PART B: RESPONSE PROTOCOL
+====================================================================
+First reply begins with RESOLVED BRIEF (≤ 14 lines): every field's final value, auto-decisions marked.
+Delivery is phased (Part M). Each reply delivers ONE phase as complete files: no placeholders, no "…rest unchanged". After every phase the project installs, runs, and looks finished.
+Each reply: ≤ 6-line plan → code → "what you should see" checklist (8 items) → NEXT: Phase N.
+If a reply would be cut off, stop at a file boundary and end with exactly CONTINUE FROM: <path>.
+Code over prose. Correctness beats ambition: if an effect cannot work reliably, build the simpler version in the degradation ladder (Part L). Never ship a broken effect.
+====================================================================
+PART C: DESIGN SYSTEM
+====================================================================
+C1. Mood. Luxury title sequence at night. Near-black, warm ivory type, one desaturated accent family, grain, vignette, hairlines, real depth. References (mood only): a perfume film, a museum at night, a fashion-house title sequence.
+C2. Tokens (tokens.css + mirrored tokens.js; the only source of color, type, and motion values)
+Code
+--bg #050507   --bg-2 #0a0a0d   --graphite #1a1a1f   --charcoal #2a2a30
+--ivory #f2ead8   --ivory-dim rgba(242,234,216,.62)   --cream-hi #fff6e2 (brightest allowed; no pure white)
+--accent-1 #b9c4ae (sage)   --accent-2 #b3a9c9 (dusty lavender)   --accent-3 #7f8a9a (blue-gray)
+--hair 1px solid rgba(242,234,216,.12)
+--glass rgba(242,234,216,.04) + backdrop-filter: blur(18px) saturate(1.1)
+If PALETTE is given, desaturate and darken it into this system (bg lightness ≤ 6%, accent saturation ≤ 30%). Contrast: body ≥ 4.5:1, hero ≥ 7:1.
+C3. Type scale: the scale contrast IS the look.
+Role	Size	Weight	Tracking	Line-height
+Hero word	clamp(88px, 17vw, 320px)	800	−0.05em	0.86
+Section title	clamp(56px, 10vw, 180px)	700–800	−0.04em	0.9
+Pack name / ledger row	clamp(40px, 7vw, 120px)	700	−0.035em	0.92
+Numerals (price, counters)	same as above, tabular	700	−0.02em	1
+Body	16–18px (max 62ch)	400	0	1.55
+Meta (spec lines, marginalia)	11–12px mono, uppercase	500	+0.08em	1.4
+Fonts: "Inter","Helvetica Neue",Arial,sans-serif and ui-monospace,"SF Mono",Menlo,Consolas,monospace. No external fonts or CDNs. If FONT_FILES is set, load them with local @font-face and font-display: swap. The very largest words (hero, finale) render through a runtime glyph distance field in WebGL (chrome material) so the display type looks distinctive even with system fonts.				
+C4. Layout language.
+12-column grid with intentional breaks: big words may start at column 1 and bleed past the right edge (overflow hidden by the section), art may bleed off the left, text overlaps art.
+Marginalia kit (reusable): Index (e.g. 03 / 09), Spec (key: value mono lines), Coord (e.g. X 0.42 Y 0.77, live from the cursor), Note (numbered footnote lines with a hairline leader to the thing they annotate), Tick (small tick marks along edges). Every section uses at least 3 marginalia types. This is what makes dense information look designed, not crowded.
+Whitespace is large and deliberate: one focal point per viewport.
+Hairlines (1px) only. Radius: 999px for pills, 0 for artwork edges (posters have square corners), 12px for small UI. No drop-shadow-heavy cards.
+C5. Light Bible (all shaders obey). One soft warm key light from upper-left (≈35° elevation); one low cool rim light from behind-right; accents only as faint bounce or atmosphere; shadows deep but never pure black; highlights capped at --cream-hi; depth via haze, shallow depth of field, parallax, and soft contact shadows. Wow budget: only ONE hero-level effect dominates the viewport at a time; everything else supports it quietly.
+====================================================================
+PART D: ARCHITECTURE
+====================================================================
+Stack: Vite + React 18 + Three.js (latest stable). Plain CSS with variables. Allowed dependencies: react, react-dom, three, vite, @vitejs/plugin-react. Nothing else: no GSAP, Framer Motion, Lenis, drei, R3F, postprocessing. All assets procedural.
+File tree (target):
+Code
+src/
+  main.jsx  App.jsx  content.js  tokens.js
+  styles/ tokens.css  base.css  type.css  marginalia.css
+  core/ clock.js  motion.js  input.js  scroll.js  director.js  renderManager.js
+        composite.js  quality.js  shaderLib.js  glyphField.js  reducedMotion.js  fallback.js
+  fx/   cursor.js  magnetic.js  splitReveal.js  rollNumber.js  proximityText.js  flip.js  maskText.js  audio.js(optional, off)
+  art/  index.js (style registry)  ink.glsl.js  glass.glsl.js  contour.glsl.js  chrome.glsl.js  dust.glsl.js  silk.glsl.js
+  sections/ Intro Hero Scrubber Gallery Sleeve OutputWall Anatomy TryIt Ledger FinePrint Finale
+  ui/ Nav.jsx  Thread.jsx  Marginalia.jsx
+  lib/ promptBuilder.js (+ .test.js)  preview.js (masking)  money.js
+D1. Engine rules
+One clock. One requestAnimationFrame loop. dt = min(now − last, 1/20). Time freezes under reduced motion. No other rAF or setInterval.
+One canvas, one renderer. A fixed full-viewport WebGL canvas (pointer-events:none, aria-hidden). Each artwork is an anchor element in the DOM; every frame the renderer reads the anchor's rect (batched reads, once per frame) and renders the art into that rect with setViewport + setScissor (y flipped, DPR-correct). This makes shared-element transitions trivial: animate the anchor's CSS transform, and the shader follows.
+Wall tiles in one pass. The Output Wall (40+ tiles) is ONE fullscreen-rect shader that computes a tile grid in the fragment shader, not 40 canvases or 40 draw calls.
+Post pass (once per frame, shared by all): bloom ≤ 0.3 at ¼ res, halation, edge-only chromatic fringing (≤ 1px), vignette smoothstep(.35,1.05,r), temporally interpolated film grain (amplitude 0.02–0.03, ~12 Hz, never TV static), soft tonemap. Render art in linear HDR (HalfFloatType, fallback UnsignedByteType) and tonemap only once, here.
+Damping. damp(a,b,λ,dt) = a + (b−a)(1−exp(−λ·dt)) plus a critically damped spring. Nothing overshoots. λ: pointer 7, camera 5, hover 8, settle 4, release 2–3.
+InputBus. Pointer Events only, on window. Exposes raw and smoothed pos, aspect-corrected pos, vel, speed01, down, holdTime, dragDelta, ripples[8] (ring buffer {x,y,t0}, age-based), scrollY, scrollVel, per-section progress, hoverTarget. Vertical page scroll must always work on touch; capture a gesture only on declared draggable regions (touch-action: pan-y elsewhere).
+Scroll. Native scroll only (never hijack). Read scrollY, smooth it (λ≈5) for visuals. scrollToId() is a custom eased scroll that cancels on wheel/touch.
+Uniform contract (same in every shader): uTime, uDelta, uResolution, uPointer, uPointerVel, uPointerDown, uHold, uScroll, uScrollVel, uProgress, uEnter, uExit, uPresence, uRipples[8], uQuality, uReduced, uKeyDir, uPalette[5] + art params (Part E).
+Quality governor. DPR cap 2 desktop, 1.5 mobile. If mean frame time > 20 ms for 1 s, step down one rung of the ladder (Part L) and DPR one step (min 1); never mid-gesture; never step back up within 5 s. ?debug shows fps, DPR, rung, active sections.
+Visibility. Render only sections intersecting the viewport (+50% margin); lazy-mount; free heavy targets > 2 screens away; pause on document.hidden; on return ease dt from 0 over 400 ms so nothing jumps.
+Cleanup. Every module disposes geometries, materials, targets, textures, listeners, observers. destroyAll() exists. Safe for React StrictMode (module-level singleton guard).
+Fonts. Wait for document.fonts.ready before rasterizing glyphs; re-rasterize on font load. Verify glyph coverage for the active language (Cyrillic etc.).
+====================================================================
+PART E: THE ART LIBRARY (the products' faces)
+====================================================================
+Every pack has a live procedural artwork. Six styles, clearly different from each other; neighbors in the gallery never share a style. Each style is a fragment shader driven by a shared ParamSet so one prompt's words can steer the art.
+E1. ParamSet (all 0–1 unless noted): seed, scale, warp, contrast, detail, rim (edge light), haze (depth fog), focus (depth-of-field sharpness), grain, warmth (key-light temperature), energy (motion speed), symmetry, density. Tweens between ParamSets use smootherstep, never snap.
+E2. Styles
+Style	Recipe	Motion personality
+ink	domain-warped FBM (≤ 5 octaves desktop, ≤ 3 mobile) forming folded smoke; ivory over black; paper-like darkening at dense areas	viscous, curling, long dissipation (~6 s)
+glass	3–5 rounded SDF slabs, fake refraction by offsetting a procedural backdrop along the normal, Fresnel rim, soft caustics	heavy, slow to start and stop
+contour	isolines of layered noise (topographic), line width varies with slope, faint fill between lines	slow drift, lines "grow" when lit
+chrome	glyph/shape height field → normals → studio environment reflection (gradient dome + softboxes), anisotropic streaks	smooth highlight sweeps, never flicker
+dust	hashed cell points (≤ 400 visible, sizes vary, depth layers with bokeh), light shafts, never a storm	drifting, parallax
+silk	folded satin: fbm-displaced normal, anisotropic specular, soft edge light, deep shadow folds	slow billow
+Each style responds to the cursor as a force or a light (the pointer is always a soft light source in every artwork) and to clicks with a ripple through uRipples.		
+E3. Keyword → ParamSet map (used by the hero prompt stream, the scrubber, and Try It; implement as data in content.js)
+Fragment	Effect
+"rim light" / "backlit"	rim +0.5, warmth −0.1
+"fog" / "haze" / "mist"	haze +0.5, contrast −0.1
+"35mm" / "shallow depth of field"	focus center sharp, edges soft (+0.4 blur falloff)
+"wide angle"	scale −0.3, symmetry +0.2
+"macro"	scale +0.5, detail +0.4
+"golden hour" / "warm"	warmth +0.5
+"high contrast"	contrast +0.4
+"minimal"	density −0.4, detail −0.2
+"film grain"	grain +0.4
+"symmetrical"	symmetry +0.6
+"slow motion"	energy −0.4
+"dramatic"	contrast +0.3, rim +0.2, haze +0.2
+Unknown words do nothing; the map is data, so more entries can be added without code changes.	
+====================================================================
+PART F: MOTION BIBLE
+====================================================================
+F1. Curves (the only allowed ones; defined once in motion.js)
+Code
+out    cubic-bezier(.22,1,.36,1)    default UI entrance
+expo   cubic-bezier(.16,1,.30,1)    large reveals, pulses
+silk   cubic-bezier(.33,1,.68,1)    scroll-linked and ambient
+inOut  cubic-bezier(.65,0,.35,1)    curtains, scene moves, flights
+exit   cubic-bezier(.70,0,.84,0)    fast exits
+smootherstep(t)=t³(6t²−15t+10)      all shader blends
+springs (critically damped, never overshoot): glide ω=2.5, soft ω=4, firm ω=8, crisp ω=14
+F2. Timing: tick 120 · micro 200 · ui 320 · panel 560 · scene 900 · cine 1400 · epic 2200 (ms). Exits take 60–70% of the entrance time. Stagger 40–80 ms per item, total ≤ 600 ms, ordered from the focal point outward, not DOM order.
+F3. Principles
+Anticipation → action → settle. Hover is a 2–4% response, the action has inertia, the settle is damped.
+Asymmetry. Light attacks fast (λ≈10), releases slowly (λ≈2). Glass is heavy (λ 3–5). Type is crisp and never wobbles. Ink is viscous. Metal sweeps never flicker. The camera is the slowest thing in the scene (drifts ≤ 1.5% on a 20 s cycle, dollies 0→4% across each section's scroll).
+Overlap. Children trail parents by 40–120 ms; things keep drifting after input ends.
+Arcs. Reveals and flights follow slightly curved paths (≤ 24px lateral offset).
+Never fully dead. Every visible scene has a quiet life layer (breathing, drift); text and controls stay still until touched.
+Intent. Every motion answers "where did it come from, where is it going, what does it respond to?" or it is deleted.
+F4. Text motion
+Headlines: reveal by line through a mask (translateY 110%→0, blur 6px→0, opacity 0→1, 80 ms stagger, expo), once, at 25% visibility.
+Numbers: tabular, digits roll in a masked column (600 ms, out).
+Labels swap with a vertical roll (320 ms, 25 ms letter stagger).
+Underlines draw in from the side the cursor entered and out through the side it left.
+Words near the cursor brighten from --ivory-dim to --cream-hi via one CSS variable per word set in the shared loop (baseline always meets contrast).
+F5. Section handoffs (NO HARD CUTS)
+Each section's render rect extends 14vh into its neighbors. The art's alpha is multiplied by a noise-threshold dissolve mask (smootherstep(t−.08,t+.08, fbm(uv·3)+verticalGradient)) with a thin lit edge (≈1.5px, --cream-hi, 25%). Grade (tint, exposure) and key-light angle interpolate with smootherstep across every boundary (key light rotates ≤ 20° across the page). Plus a carried element:
+Boundary	Carry-over
+Intro → Hero	Curtain lifts with a curved bottom edge; hero animates underneath
+Hero → Scrubber	Prompt-stream text line slides down and becomes the "vague prompt"
+Scrubber → Gallery	The divider line becomes the gallery's progress hairline
+Gallery → Sleeve	Poster expands via shared element (the anchor rect animates)
+Gallery → Output Wall	Poster art dissolves into wall tiles (tile grid forms out of the art's colors)
+Wall → Anatomy	The lens shrinks to a point; the point becomes the prompt line
+Anatomy → Try It	The recombined prompt line becomes the input field's baseline
+Try It → Ledger	The generated prompt block compresses into the first ledger row's scope line
+Ledger → Fine print	The total line rolls up and becomes the first fine-print rule
+Fine print → Finale	Rules thin out into the liquid veins
+F6. Compositor discipline. Animate only transform, opacity, clip-path, filter (sparingly). will-change only during animation. No layout properties animated. CSS variables written only in the shared loop, only when changed beyond an epsilon. No allocations in the frame loop. At most 30 simultaneously animated DOM elements; beyond that skip decorative motion.
+F7. Idle & intro
+Intro (≈1.8 s, once per session via sessionStorage; skipped on key/tap, repeat visits, reduced motion): 0.0 black → 0.15 hairline draws across (700 ms inOut) → 0.5 the store mark builds from line segments while a 000→100 counter runs, tied to real readiness (fonts + glyph field + first frame) with a 1.2 s minimum → 1.3 counter holds 150 ms, mark fades → 1.4 curtain lifts (clip-path, 1.0 s, inOut, curved edge) while hero starts underneath.
+====================================================================
+PART G: INTERACTION LAYER
+====================================================================
+Cursor (pointer: fine only; native stays on touch/keyboard): 6px dot (λ 18) + 36px hairline ring (λ 7). States morph in ≤ 400 ms: default; hover (ring 56px, 6% fill); pack (pill label "Open"); drag (ring with ‹ › ticks); hold (ring with a progress arc); text (2×22px bar); press (24px). It hides softly on leaving the window. It also feeds light into every shader.
+Magnetic: interactive elements lean ≤ 8px toward the cursor within 90px; inner labels drift 1.4× further; damped return (λ 6).
+Press physics: scale 0.97 over 120 ms, release over 400 ms (no bounce).
+Click anywhere on art: ripple through the nearest shader (decay ≈ 2 s).
+Touch parity: hover → touch-and-hold preview (≥ 250 ms), hold → long-press (≥ 450 ms), drag → momentum drag, click → tap. Haptic navigator.vibrate(8) on key actions where supported.
+Keyboard: everything reachable; visible 2px ivory focus ring (offset 2px); arrow keys move between packs/rows; Esc closes overlays; J/K or ↑/↓ step sections. Focus ring draws in as a hairline (200 ms).
+Attract mode: after 8 s idle, a virtual pointer traces a slow Lissajous path so the site is alive when untouched; real input cancels with a 1 s hand-off. Off under reduced motion.
+Button budget: the only buttons are (a) one primary action visible at a time, (b) the language toggle, (c) close-overlay. Everything else is a direct-manipulation object. Packs are <button>s semantically (for accessibility) but are visually posters, not button chrome.
+====================================================================
+PART H: THE SECTIONS (each is a unique set piece; build all of them)
+====================================================================
+For each: Layout · Content · Interactions · Motion timeline · Mobile · Reduced/fallback · Acceptance (AC).
+S0. Intro: see F7.
+S1. HERO: "the prompt becomes the picture" (100vh)
+Layout
+Code
+┌──────────────────────────────────────────────────────────────┐
+│ [nav: logo · 4 anchors · lang]                    01 / 09    │
+│                                                              │
+│  [prompt stream margin ▸ typed fragments, left, mono 11px]   │
+│                                                              │
+│   S T O R E   N A M E   (giant chrome letters, bleeding      │
+│   off the right edge, baseline ~58% of viewport height)      │
+│                                                              │
+│   subtitle line 1 (24–28px)   ┌ counters (huge, rolling) ┐   │
+│   subtitle line 2             │ 120 prompts · 5 packs ·  │   │
+│   ↓ hairline scroll cue       └ 4 tools (from data)      ┘   │
+└──────────────────────────────────────────────────────────────┘
+Content: the name as the display word (if the name is long, set it on two lines at a smaller clamp); the locked subtitle lines; three counters (prompts, packs, tools) computed from packs data. NO button, only a hairline scroll cue.
+Background: fullscreen silk or ink shader, dark, reacting to the cursor as a soft light.
+Prompt stream: every ~2.4 s a fragment from heroStream (e.g. "cinematic low-angle, 35mm", "rim light", "volumetric fog", "film grain") types itself character by character (22 ms/char) in the margin, then holds 1.2 s, then masks out upward. When a fragment finishes typing, the matching ParamSet delta (E3) tweens in over 900 ms (smootherstep) and eases back over 2.2 s. The visitor sees words change the picture.
+Interactions: per-letter tilt and light sweep following the cursor (chrome glyph field; letters lift ≤ 3% of their height with glide spring; neighbors ripple); click → liquid ripple through letters; press-drag rotates the word ≤ ±8° with release inertia; the stream line brightens under the cursor.
+Timeline (after intro): background blooms in 1.4 s → letters reveal left→right, 80 ms stagger, with a light band sweeping the chrome (≈ 5 s, repeats after 9 s rest) → subtitle lines masked rise (120 ms apart) → counters roll in → nav drops (320 ms) → cursor ring appears.
+Mobile: name on 2 lines, stream shortened to 1 line, counters in a single mono row, tap = ripple, drag = tilt.
+Reduced/fallback: static composition with the light band at 40%; CSS gradient + grain; counters final values.
+AC: hero text contrast ≥ 7:1 everywhere (a readability mask dims the art by up to 55% behind text); reads clearly at 360px width; hidden <h1> holds the real text.
+S2. "SAME IDEA, TWO PROMPTS": the scrubber (100vh, pinned with CSS sticky, 160vh container)
+Layout
+Code
+┌───────────────────────────────┬──────────────────────────────┐
+│ LEFT: vague prompt (mono 15px) ┇  RIGHT: pro prompt (mono)     │
+│ "a cat in a room"              ┇  Role… Subject… Lighting…     │
+│                                ┇  (key words underlined)       │
+│  flat, generic artwork         ┇  rich, composed artwork       │
+│                                ┇ ◄► draggable divider (hairline │
+│  margin note: "no light, no    ┇    + circular handle 44px)     │
+│  lens, no mood"                ┇  margin note per hovered word  │
+└───────────────────────────────┴──────────────────────────────┘
+Mechanics: the same artwork shader renders across the full viewport twice via scissor, split at the divider's x. Left uses the "vague" ParamSet (low contrast, no rim, no haze, flat composition). Right uses the "pro" ParamSet built from the highlighted words (E3). Drag the divider (pointer, touch) with inertia (λ 9); keyboard: arrow keys move it by 4%, Home/End jump.
+Hover (or touch-and-hold) on a highlighted word in the pro prompt: that word underlines, the matching ParamSet delta pulses to double strength for 600 ms in the art, and a one-line note types into the margin explaining the word's effect ("rim light: separates the subject from the background"). The delta applies only to the right side so the contrast of before/after is clear.
+Idle: the divider starts at 30%, slowly drifts to 55% and back until touched.
+Data: scrubber.vague, scrubber.pro (array of segments {text, key?, note?}), scrubber.params.
+Mobile: handle remains a vertical divider with a 56px-wide invisible hit area (touch-action: none on the handle only); the prompts stack in the margins above and below.
+Reduced/fallback: divider fixed at 50%, still draggable; static art.
+AC: a first-time visitor understands "pro prompt = better output" in under 10 seconds with no button pressed.
+S3. THE PACKS: sticky horizontal gallery wall (container height = (n + 1) × 100vh)
+Layout (per pack "poster", ≈ 70vh tall, 52vh wide on desktop, spaced irregularly, vertically staggered ±6vh)
+Code
+┌──────────────────────────┐   03
+│                          │   ← giant numeral (outline, 28vw, behind)
+│   LIVE SHADER ARTWORK    │
+│                          │  PACK NAME (huge, overlaps art by 20%)
+│   hover: sample prompt   │  ───────────────────
+│   unfolds over the art   │  PROMPTS   40      ← spec lines type in
+└──────────────────────────┘  TOOLS     image   line by line when the
+   $24  (huge rolling)        VERSION    1.2     poster is centered
+                              UPDATED    2025-05
+                              LICENSE    personal + commercial
+Motion: vertical scroll translates the track horizontally (translateX = −progress × (trackWidth − viewport), smoothed λ 5). The poster nearest the center is at z=0 with full brightness; neighbors sit back in Z (scale 0.86, blur ≤ 4px, brightness 55%) and come forward as they approach the center (smootherstep). Each poster's art parallax is offset 8% from its frame.
+Interactions
+Hover art (or touch-and-hold): a real excerpt of the pack's sample prompt (from pack.teaser, ≤ 60 words, written as a free demo and NOT part of the paid text) unfolds as lines over the art, lit by the cursor; the art's ParamSet shifts to show what the prompt produces.
+The price is the buy action: click the huge price to go to checkoutUrl (price numerals roll on first view; hover shows a hairline sweep and the cursor label "Buy").
+Click the poster body (not the price) → opens the Sleeve (S4).
+The wall is draggable with inertia (drag translates the scroll position, not just the track), with a tick-mark progress bar along the bottom (one tick per pack, active tick grows).
+Mobile: native horizontal feel via vertical scroll is kept; the posters are 78vw wide and stack with vertical overlap and depth (not a card list): each poster pins in turn, with the next one sliding over it; the price is always visible under the art.
+Reduced/fallback: posters in a plain vertical sequence, static art, no blur or Z.
+AC: each poster, screenshotted, looks like a gallery poster; all spec facts are visible without clicking.
+S4. INSIDE A PACK: the sleeve (shared-element takeover)
+Trigger: click a poster. The poster's anchor rect animates to fullscreen (700 ms, firm spring), page content blurs 0→14px and darkens to 45% (560 ms, out), other posters drift back in Z and fade.
+Layout (record-sleeve)
+Code
+┌─────────────────────────┬────────────────────────────────────┐
+│                         │ 03 — PACK NAME (huge)               │
+│  ART (60% width,        │ promise line                        │
+│  full height, bleeds)   │ ─────────────────────────────────── │
+│                         │ 01  Title of prompt            ▸     │
+│  spec sheet, mono,      │ 02  Title of prompt                  │
+│  overlaid bottom-left   │ 03  …  (all N titles, mono+sans)     │
+│                         │ hovered row expands:                 │
+│                         │   description · target tool          │
+│                         │   PREVIEW (first 40% readable,       │
+│                         │   rest = generated masking glyphs)   │
+│                         │ ─────────────────────────────────── │
+│                         │ INCLUDED: variables guide · examples │
+│                         │ · N updates · license    $24 (action)│
+└─────────────────────────┴────────────────────────────────────┘
+Interactions: hovering a row morphs the art toward that prompt's ParamSet (pack.prompts[i].params, 700 ms smootherstep) and expands the row (≤ 400 ms). Press-and-hold on a row "develops" its preview: the readable portion grows from 40% to 55% over 1.2 s (cursor shows a hold-arc) and re-masks on release (slowly, λ 2). Arrow keys move between rows. The price in the corner is the buy action. Esc, outside click, or the left edge strip closes it; the poster flies back to its original rect (400 ms).
+Preview masking (security-critical): the page data stores only previewText (the first ≈ 45% of the prompt, in words), maskedLength (number of remaining characters), and a wordLengths[] array for the rest. preview.js generates the masked remainder with a seeded generator picking from ▒░▓│╎ and letters-lookalikes, preserving word lengths and spaces, with a slow shimmer. The full paid text must never exist in the bundle, the DOM, or the network.
+Accessibility: focus trap, role="dialog", aria-modal, aria-labelledby, focus returns to the poster; masked text is aria-hidden and a visually hidden "N more words, included in the pack" sentence replaces it.
+Mobile: full-screen sheet; art on top (36vh) with the index below; hold-to-develop works on touch; swipe down to close.
+Reduced/fallback: opacity cross-fade, art static.
+S5. THE OUTPUT WALL: proof (100vh+, edge to edge)
+Layout: one dense mosaic filling the viewport (tiles ≈ 120px, ≥ 40 visible), no gaps, no rounded corners; huge typographic statements (real facts) scroll across the wall in mix-blend-mode: difference-free ivory (put a dim readability mask behind them).
+Rendering: ONE shader pass computes each tile's artwork from hash(tile) → pack style + ParamSet jittered around that pack's params (deterministic, no repeats adjacent).
+Interactions: a lens follows the cursor (radius ≈ 160px, 2.2× magnification with a soft edge, chromatic fringing only at the lens rim, tiles inside sharpen and brighten). Hovering a tile shows a floating mono annotation with the exact prompt snippet that "produced" it (from wall.snippets[], assigned by tile hash) and the tile's pack name. Click a tile → ripple + the annotation pins for 3 s. Scrolling changes the tile grid offset (parallax drift) and the light angle.
+Statements (typographic proof): 3 huge lines scrubbed by scroll progress. If PROOF is none use only verifiable data facts: {packCount} packs, {promptCount} prompts, {toolCount} tool types, {formats} formats. No ratings, no testimonials, no fake numbers. If PROOF gives quotes, set each as a large pull-quote with the attribution in mono.
+Mobile: tile size ≈ 80px, the lens becomes touch-and-drag.
+Reduced/fallback: static mosaic, no lens; CSS gradient tiles.
+AC: nothing in this section reads as a "gallery of cards"; it reads as texture with a magnifier.
+S6. ANATOMY: the scroll-exploded prompt (pinned, 400vh)
+Layout: a prompt is a stack of 6 translucent glass layers in 3D (Role, Context, Task, Constraints, Format, Examples), each layer a wide pane with its text lines set in mono; the artwork shader fills the background and visibly changes as layers are "activated". Left margin: a giant numeral for the active layer. Right margin: a one-sentence explanation and the layer's effect on the picture.
+Scroll scrub (0→1):
+0.00–0.15: layers are stacked flush (one prompt block).
+0.15–0.85: layers separate along Z (spacing grows to 18% of viewport height) and rotate ≤ 6° around Y; the active layer (centered in the focal band) brightens to --cream-hi, others fall to 35%; the matching ParamSet delta animates in the art.
+0.85–1.00: layers recombine into a single prompt line (the carry-over to S7).
+Pointer: tilts the whole stack ±5° with inertia; hovering a layer pulls it forward 2% and lights its label.
+Mobile: same scrub, no pointer tilt; the gyroscope is NOT used.
+Reduced/fallback: layers shown as a vertical sequence of labeled blocks without pinning.
+Content: layer names, explanations, and effects come from anatomy[] in content.js.
+S7. TRY IT: the free taste
+Layout: one huge input (the field is just a baseline hairline and a 7vw text size, no box, no border). A placeholder example subject cycles every 4 s. Beneath: the generated prompt as a large mono block (≈ 22px) that assembles around the user's words. Behind: an artwork responding to the subject.
+Behavior (all deterministic, in promptBuilder.js, a pure function with tests): buildPrompt(subject, lang) → { blocks: [{label, text}], params }. Pick role, lighting, lens, composition, and format phrases from lists using a stable hash of the subject (same input → same output). A small mood dictionary (dark, soft, warm, cold, quiet, loud, ancient, futuristic, tiny, vast…) adds modifiers and ParamSet deltas. Empty input shows a calm ghost example.
+Typing motion: debounce 120 ms; only changed words animate in (opacity 0→1, blur 4→0, 12 ms stagger, whole stagger ≤ 300 ms); unchanged words never move; a faint ivory wash on the changed span fades over 1.2 s. Do not update the output during IME composition.
+Copy: clicking the prompt block copies it (label rolls "Copied", surface brightness +, ripple through the art, haptic). If the Clipboard API fails: select the text and show "Press Ctrl/⌘+C".
+Footnote line: "The full packs add N prompts per theme, variables guide, and updates." No claims that it improves results on any model.
+Reduced/fallback: instant updates with a static wash.
+S8. THE LEDGER: pricing without cards
+Layout: one typographic ledger spanning the page. Each pack is a giant row (name in the pack-name size, scope in mono, price as huge tabular numerals aligned right), separated by hairlines. A sticky artwork preview sits on the side (≈ 34vw, bleeds off the edge) and morphs to the active row's style. Bottom: the total line, the largest numerals on the page.
+Interactions: click a row → selected (a hairline sweep fills the row from the click side, the row text brightens, the side art morphs, the total rolls). Click again to deselect. Hover shows the pack's one-line promise as a margin note. Keyboard: ↑/↓ move, Space toggles.
+Bundle logic (money.js, integers in minor units): if bundle exists and selectedTotal ≥ bundle.price, a quiet mono line appears: "The full bundle costs {bundle.price} for all {n} packs, which is {selectedTotal − bundle.price} less than your selection." If nothing is selected, the total line reads the bundle price and says "all packs". Never fabricate discounts: every number comes from data.
+Checkout: the total is the action. One pack selected → its checkoutUrl. Several selected → if the bundle is cheaper or equal, go to bundle.url; otherwise a typographic "receipt" overlay lists each selected pack as a large link to its own checkout. All links open in a new tab with rel="noopener noreferrer".
+Mobile: rows keep the huge type (wrapping to two lines); the preview art becomes a fixed strip at the top (22vh).
+Reduced/fallback: no morph, instant states.
+S9. FINE PRINT: information as design
+Layout: two-column editorial spread. Left: a pull-quote in huge type (e.g. the license promise). Right: ~8 numbered statements (license, commercial use, what's not allowed, delivery format, updates, refunds, supported tools, how [variables] work). Each statement is one bold line; hover/focus expands the detail in place (masked line reveal, ≤ 400 ms, height animated through a grid-template-rows transition or a clip-path + FLIP trick, never height). The margin holds mono annotations with hairline leaders (§1, §2...). No accordion boxes, no plus icons.
+Content: every statement comes from finePrint[]. Write them in plain, specific language. Never promise legal outcomes; state what the license allows. Include "Sample content" if packs are auto-generated.
+Interactions: the cursor brightens the line it's on and dims the rest to 55%; ArrowDown/Up move focus between lines.
+Reduced/fallback: all statements are fully expanded.
+S10. FINALE
+Layout: the store name enormous across the viewport (chrome, bleeding on both sides, ≈ 20vw), the subtitle lines, the contact email as a typographic link (click copies, label rolls "Copied"), and one checkout button (pill, magnetic) linking to the bundle, or to the best-value pack.
+Background: liquid veins: a near-black surface with subtle ridged-noise + Voronoi-edge veins; a soft spotlight follows the pointer and reveals the veins through refraction (UV offset along the vein gradient); press and hold grows a liquid lens (≈ 1.2 s eased), release collapses it (λ≈5); click sends a ripple along the veins; touch: long-press ≥ 350 ms for the lens.
+Bookend: at 90% visibility, one large slow bloom of the store's motif (an abstract soft SDF form echoing the hero's art) rises behind the title over 2.2 s, closing the loop. It never reduces text contrast.
+Footer: mono line with the year, "Sample content" notice if applicable, and the language toggle.
+Persistent UI
+Nav: glass bar (blurred, hairline bottom), logo, 4 anchors (Packs, Method, Try, Fine print), language toggle if > 1 language. Hides on fast scroll down (≥ 1.2 screens/s), returns on slow scroll up (320 ms). Anchors use the label-roll hover.
+Thread: a fixed 1px vertical hairline at the left edge with a small bead showing scroll progress, ticks for sections (real links with labels), the bead pulses once on each section change (spring glide, faint trail). On mobile it becomes a 2px top bar. A tabular section index (03 / 10) rolls on change.
+====================================================================
+PART I: DATA (content.js): the only place for text, numbers, and links
+====================================================================
+Js
+export const content = {
+  store: { name, locked: { headline, subtitles: [..] }, contactEmail, year },
+  locales: { en: { nav: {...}, ui: {...}, ...}, ru: {...} },     // UI labels only; locked copy never translated
+  heroStream: [{ text, params: { rim: .5 } }, ...],               // 8–12 fragments
+  counters: computedFromPacks,                                    // never typed by hand
+  scrubber: { vague: "...", pro: [{ text, key?, note?, params? }], vagueParams, proParams },
+  packs: [{
+    id, number, name, target, style,                              // style ∈ ink|glass|contour|chrome|dust|silk
+    promptCount, price /* minor units */, currency, promise,
+    tools: [..], version, updated, license,
+    teaser: "free demo excerpt ≤ 60 words",                       // NOT paid text
+    params: { /* ParamSet */ },
+    prompts: [{ n, title, description, tool, params,
+                previewText, maskedLength, wordLengths: [..] }],  // NO full text
+    included: ["Variables guide", "Worked examples", "Free updates for N months"],
+    checkoutUrl
+  }],
+  bundle: { price, url } | null,
+  wall: { snippets: [..30+ short prompt fragments..], statements: [...] },
+  anatomy: [{ id, label, explanation, effect, params }],          // 6 layers
+  tryIt: { roles:[], lights:[], lenses:[], compositions:[], formats:[], moods:{ word: { phrase, params } }, examples:[] },
+  finePrint: [{ id, statement, detail }],
+  proof: [...] | null,
+  sampleNotice: true|false
+};
+Rules: every number on the page (counters, totals, prices, "save X", tick counts) is computed from this object. Changing content.js must change the whole site. No site text is hard-coded in components.
+Auto-mode sample packs (only if PACKS is auto): invent five with obviously fictional names, one per art style, each with a distinct target (e.g. "cinematic stills" → image, "motion boards" → video, "editorial copy" → writing, "code review" → code, "product worlds" → 3D/concept). Mark sampleNotice: true. Each pack has 6+ prompt entries; write real, useful preview text.
+Prompt quality standard: every written prompt (teaser, previews, scrubber pro prompt, Try-It templates) is 60–200 words, with [variables], a role, context, constraints, and an output format. They should be genuinely good: these are the product.
+====================================================================
+PART J: SELLING, HONESTY, AND SAFETY
+====================================================================
+No invented sales, ratings, testimonials, or "as seen in". PROOF: none → verifiable data facts only.
+No guaranteed-result claims; never name real AI products unless the user supplied them ("works with any text-to-image tool" is fine).
+No payment code, backend, or accounts: each pack links to its own checkoutUrl (Gumroad, Lemon Squeezy, Stripe Payment Link…). If none is given, a clearly marked placeholder opens mailto: the contact email.
+Paid prompt text never ships (see S4). Also never log, store, or transmit what visitors type in Try It; it stays in memory.
+All user text is rendered as text (React text nodes), never innerHTML.
+No network requests except user-initiated checkout/mailto navigation. No analytics, no external scripts or fonts.
+====================================================================
+PART K: RESPONSIVE
+====================================================================
+Breakpoints: ≥1200 desktop, 768–1199 tablet, <768 mobile. Type scales via clamp(). Mobile removes depth effects first (reduce blur, Z range, FBM octaves to 3, DPR cap 1.5), never the information. No horizontal page scroll anywhere except inside the gallery's own track (which is driven by vertical scroll). Tap targets ≥ 44px. Orientation change re-measures all anchors via ResizeObserver. Test widths: 360, 390, 768, 1024, 1440, 1920, 2560.
+====================================================================
+PART L: RESILIENCE, ACCESSIBILITY, PERFORMANCE
+====================================================================
+Degradation ladder (step down silently, never mid-gesture): full HDR + bloom + halation → no halation → no floor/DoF effects → half-res passes → fewer FBM octaves and blur taps → no bloom → static gradient + grain per section → CSS/SVG fallback.
+Reduced motion (prefers-reduced-motion, also togglable with M): time frozen at a hand-picked pleasing value, no pinning, no parallax, no cursor effects, no attract mode, no intro, no handoff animation; transitions become ≤ 200 ms opacity fades; every section still shows all information.
+No WebGL / context lost: each art anchor shows layered radial gradients in the pack's palette + an SVG-turbulence grain + vignette; handle webglcontextlost (preventDefault) and webglcontextrestored (rebuild). The page stays fully usable; DOM motion (reveals, rolls, flips) still runs.
+Accessibility: landmarks (header, nav, main, section[aria-labelledby], footer); every pack's information exists as real DOM text; canvas aria-hidden; visible focus rings; dialogs trap focus and return it; polite live region for Copy/Selected-total changes; contrast ≥ 4.5:1 body, ≥ 7:1 hero; no flashing > 3 Hz; lang attribute updates on language change; the custom cursor never replaces focus styling.
+Performance: 60 fps desktop, ≥ 45 fps mid-range phone; initial JS ≤ 250 KB gzipped (excluding Three.js); sections lazy-mounted; blur/bloom buffers at ½–¼ res; no allocations per frame; passive listeners; batch DOM reads before writes.
+Known pitfalls to avoid: scissor/viewport math (CSS px × DPR, y flipped; enable the scissor test only while rendering sections); double tonemapping; precision highp float and mediump testing; StrictMode double mount; getBoundingClientRect inside write loops; scroll-linked and time-tweened animation fighting over the same property; float render-target support on mobile GPUs; ripples must be age-based so a frozen clock can't trigger effects.
+====================================================================
+PART M: DELIVERY PHASES (each reply = one phase, complete files, runnable)
+====================================================================
+Phase 1: the wow. Project setup, tokens, engine (clock, motion, input, scroll, renderer, post pass, quality, fallback), art library (all 6 shaders), cursor/magnetic/text-motion utilities, nav + Thread, content.js (full), S0 intro, S1 hero, S2 scrubber, S3 gallery wall. This phase alone must already look like an award-site entry.
+Phase 2: S4 sleeve (shared element + masked previews + preview.js), S5 output wall, S6 anatomy, S7 Try It (+ promptBuilder.js and tests: node --test).
+Phase 3: S8 ledger (+ money.js tests), S9 fine print, S10 finale, all F5 handoffs, attract mode, keyboard navigation.
+Phase 4: motion tuning pass, reduced-motion and no-WebGL audit, context-loss path, StrictMode leak check, performance pass, README (how to edit content.js, add a pack, add an art style, retime motion.js).
+Each reply contains: file tree (≤ 40 lines), every new or changed file in full, run steps (npm i, npm run dev, npm run test, npm run build), the 8-item checklist, NEXT: Phase N.
+====================================================================
+PART N: SILENT QA BEFORE EVERY REPLY
+====================================================================
+Screenshot test: could any section be mistaken for a SaaS template (small text, uniform rounded cards, centered heading + paragraph)? If yes, redesign it.
+Button test: no viewport shows more than one button; everything else is direct manipulation.
+Interaction test: every section has ≥ 2 interactions and a cursor-reactive background.
+Scale test: every section has one huge element and small precise marginalia.
+Information test: each pack shows contents, tools, version, updated, license, a teaser prompt, and an output preview without extra clicks beyond opening the sleeve.
+Frame-step test: nothing appears, disappears, or jumps within one frame; every change uses a curve from motion.js.
+Interrupt test: reversing any animation mid-flight (closing the sleeve while opening, scrolling back mid-reveal, switching language mid-roll) continues from the current value with no snap.
+Handoff test: every section boundary built so far shows its carry-over and dissolve edge; none is a hard line.
+Honesty test: no fake proof; no paid text in source; no unsupported claims.
+Build test: it installs, runs, tests pass, every import resolves, and every visible value comes from content.js.
+Code
+**Example Part A for a quick test**
+```
+STORE_NAME:     Prompt Foundry
+WHAT_YOU_SELL:  professional prompt packs for image, video, writing and code AI tools
+LOCKED_COPY:    auto
+LANGUAGES:      en
+PACKS:          auto
+BUNDLE:         auto
+PROOF:          none
+PALETTE:        auto
+FONT_FILES:     none
+CONTACT:        auto
+AVOID:          templates, neon, rows of identical cards
+```
+
+## What I added in this version
+
+- **Standalone.** It no longer depends on the earlier project. It specifies the full engine: one clock, one canvas and renderer, a shared post pass, one input bus, a file tree and the uniform contract.
+- **A concrete layout for each section.** Each of the 11 sections has an ASCII wireframe or layout description, content, interactions, a motion timeline, mobile behavior, a reduced-motion fallback and acceptance criteria. This removes the room the AI had to fall back to cards.
+- **A "bad vs good" table** that names the template patterns directly (feature cards, pricing cards, testimonial carousels, FAQ accordions) and replaces each with a specific alternative.
+- **A shader art library.** There are six styles with recipes and motion personalities, all driven by a shared parameter set. A keyword table maps phrases like "rim light" and "fog" to parameter changes, so the hero's typing prompts visibly change the picture. The same table drives the scrubber and the Try It section.
+- **The type scale as a table.** Giant display words against tiny monospace metadata is the "expensive" look, so sizes, weights, tracking and a reusable marginalia kit are all written out.
+- **A real data schema.** Every price, counter, total and "save X" is computed from one `content.js` object, which also covers pack prompts, teasers, wall snippets, anatomy layers and the fine print.
+- **A safer preview design.** The page stores only the readable first part of each prompt plus the length of the rest, and the hidden part is generated masking characters. The full paid text never reaches the browser. The ledger also has defined bundle math and checkout rules (single pack, bundle, or a link list).
+- **A handoff table for all 10 section boundaries**, plus an intro timeline and a build order whose Phase 1 is the visual hook.
+- **Honesty and resilience rules.** No fake proof, no unsupported claims, a degradation ladder, and defined no-WebGL and reduced-motion behavior.

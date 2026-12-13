@@ -1,0 +1,6 @@
+{
+  "name": "Prompt Foundry",
+  "description": "Engineered AI prompt packs for image, video, writing, code, and spatial 3D tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

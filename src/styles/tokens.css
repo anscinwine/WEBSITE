@@ -1,0 +1,38 @@
+:root {
+  --bg: #050507;
+  --bg-2: #0a0a0d;
+  --graphite: #1a1a1f;
+  --charcoal: #2a2a30;
+  --ivory: #f2ead8;
+  --ivory-dim: rgba(242, 234, 216, 0.62);
+  --ivory-subtle: rgba(242, 234, 216, 0.36);
+  --cream-hi: #fff6e2;
+  --accent-1: #b9c4ae;
+  --accent-2: #b3a9c9;
+  --accent-3: #7f8a9a;
+  --hair: 1px solid rgba(242, 234, 216, 0.12);
+  --hair-strong: 1px solid rgba(242, 234, 216, 0.28);
+  --glass: rgba(242, 234, 216, 0.04);
+  --glass-solid: rgba(10, 10, 13, 0.88);
+
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+
+  --t-tick: 120ms;
+  --t-micro: 200ms;
+  --t-ui: 320ms;
+  --t-panel: 560ms;
+  --t-scene: 900ms;
+  --t-cine: 1400ms;
+  --t-epic: 2200ms;
+
+  --radius-pill: 999px;
+  --radius-ui: 12px;
+  --radius-art: 0px;
+}

@@ -1,0 +1,83 @@
+.marginalia-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory-dim);
+  white-space: nowrap;
+}
+
+.marginalia-spec {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.marginalia-spec dt {
+  color: var(--ivory-dim);
+}
+
+.marginalia-spec dd {
+  margin: 0;
+  color: var(--ivory);
+}
+
+.marginalia-coord {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ivory-dim);
+  white-space: nowrap;
+}
+
+.marginalia-note {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  color: var(--ivory-dim);
+  max-width: 44ch;
+}
+
+.marginalia-note-leader {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  margin-top: 7px;
+  flex-shrink: 0;
+  background: rgba(242, 234, 216, 0.28);
+}
+
+.marginalia-ticks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marginalia-tick {
+  width: 1px;
+  height: 8px;
+  background: rgba(242, 234, 216, 0.26);
+  transition:
+    height var(--t-ui) var(--ease-out),
+    background-color var(--t-ui) var(--ease-out);
+}
+
+.marginalia-tick.is-active {
+  height: 18px;
+  background: var(--cream-hi);
+}
